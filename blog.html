@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Technical Blog — Mugundhan K V</title>
+  <meta content="Technical deep dives and interactive GCP data engineering architecture diagrams by Mugundhan K V, Associate Data Engineer at Dataplatr." name="description">
+
+  <link href="assets/img/favicon.png" rel="icon">
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+
+  <!-- Shared Spatial Stylesheet -->
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header class="spatial-nav-wrap" id="topNav">
+    <div class="spatial-nav glass-panel">
+      <a href="index.html#portfolio" class="brand-mark">
+        <i class="bi bi-arrow-left"></i>
+        <span>Portfolio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Technical Blog Articles">
+        <button type="button" class="nav-link article-switch-btn active" data-post="blog-erp-elt">ERP &rarr; BigQuery ELT</button>
+        <button type="button" class="nav-link article-switch-btn" data-post="blog-gcp-cicd">Zero-Trust CI/CD</button>
+        <button type="button" class="nav-link article-switch-btn" data-post="blog-bi-modernization">BI &amp; SQLX</button>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="nav-company-pill" title="Dataplatr">
+          <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer glass-panel" id="mobileDrawer">
+      <a class="mobile-nav-link" href="index.html">Home</a>
+      <a class="mobile-nav-link" href="index.html#portfolio">Back to Portfolio</a>
+      <a class="mobile-nav-link" href="blog.html?post=blog-erp-elt">Article 1: ERP &rarr; BigQuery ELT</a>
+      <a class="mobile-nav-link" href="blog.html?post=blog-gcp-cicd">Article 2: Zero-Trust CI/CD</a>
+      <a class="mobile-nav-link" href="blog.html?post=blog-bi-modernization">Article 3: BI &amp; SQLX</a>
+    </div>
+  </header>
+
+  <main class="spatial-main blog-page-main" id="blogArticlePage">
+    <div class="container-xl">
+
+      <!-- Article Header -->
+      <article class="blog-article-shell">
+        <div class="blog-hero-panel glass-panel reveal-hero">
+          <div class="blog-hero-topline">
+            <span class="mono-tag" id="blogCategoryTag">CLOUD DATA ENGINEERING</span>
+            <span class="blog-modal-readtime" id="blogReadTime">8 min read</span>
+          </div>
+
+          <h1 class="blog-article-title" id="blogTitle">Loading Article...</h1>
+          <p class="blog-article-subtitle" id="blogSubtitle"></p>
+
+          <div class="blog-author-bar">
+            <div class="blog-modal-author">
+              <img src="assets/img/me.jpg" alt="Mugundhan K V">
+              <div>
+                <strong>Mugundhan K V</strong>
+                <span>Associate Data Engineer at Dataplatr &bull; B.Tech IT (BIT)</span>
+              </div>
+            </div>
+            <div class="blog-modal-tags" id="blogTags"></div>
+          </div>
+
+          <div class="blog-meta-grid" id="blogMetaGrid"></div>
+        </div>
+
+        <!-- Interactive Architecture Diagram Stage -->
+        <section class="interactive-diagram-section reveal-up" id="interactiveDiagramSection"></section>
+
+        <!-- Technical Deep-Dive Body -->
+        <section class="blog-body-panel glass-panel reveal-up">
+          <div class="blog-modal-content" id="blogBody"></div>
+        </section>
+
+        <!-- Prev / Next Navigation -->
+        <nav class="blog-prev-next reveal-up" aria-label="Article Pagination">
+          <a href="#" class="blog-pager-card glass-panel tilt-3d" id="prevArticleLink">
+            <span class="mono-tag"><i class="bi bi-arrow-left"></i> PREVIOUS POST</span>
+            <strong id="prevArticleTitle">Previous Article</strong>
+          </a>
+          <a href="#" class="blog-pager-card glass-panel tilt-3d align-right" id="nextArticleLink">
+            <span class="mono-tag">NEXT POST <i class="bi bi-arrow-right"></i></span>
+            <strong id="nextArticleTitle">Next Article</strong>
+          </a>
+        </nav>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="spatial-footer">
+    <div class="container-xl footer-inner">
+      <span>&copy; 2026 Mugundhan K V &mdash; Associate Data Engineer</span>
+      <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="footer-company">
+        <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+      </a>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Shared 3D Scene + Dedicated Blog Renderer -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+
+</html>

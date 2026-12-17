@@ -5,425 +5,706 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>Mugundhan K V — Associate Data Engineer</title>
+  <meta content="3D Interactive Portfolio of Mugundhan K V, Associate Data Engineer at Dataplatr specializing in GCP, BigQuery, Dataform, Cloud Composer 3, Dataflow, and Terraform." name="description">
+  <meta content="Mugundhan K V, Associate Data Engineer, Dataplatr, GCP, BigQuery, Dataform, Airflow, Dataflow, Terraform, 3D Portfolio" name="keywords">
 
-  <!-- Favicons -->
+  <!-- Favicon -->
   <link href="assets/img/favicon.png" rel="icon">
 
-  <!-- Google Fonts -->
-  <script src="https://kit.fontawesome.com/31149d48b0.js" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
+  <!-- Spatial 3D Portfolio Stylesheet -->
   <link href="assets/css/style.css" rel="stylesheet">
-
 </head>
 
 <body>
 
-  <!-- ====== bg video ======= -->
+  <!-- Full-Viewport Three.js WebGL 3D Scene -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <video autoplay muted loop id="bgVideo">
-    <source src="assets/img/bg2.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
+  <!-- Subtle Ambient Backdrop & Fluid Cursor Aura -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="container">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
 
-      <h1><a href="index.html">Mugundhan K V</a></h1>
-      <h2>I'm a passionate <span>Web designer</span> from Namakkal</h2>
+  <!-- Floating Spatial Navigation -->
+  <header class="spatial-nav-wrap" id="topNav">
+    <div class="spatial-nav glass-panel">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>MKV</span>
+      </a>
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link active" href="#header">Home</a></li>
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#portfolio">My Works</a></li>
-          <li><a class="nav-link"  href="Resume_mugundhan.pdf" target="_blank">Resume</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
+      <nav class="nav-links" id="navbar" aria-label="Primary Navigation">
+        <a class="nav-link active" href="#hero">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#work">Work &amp; Tools</a>
+        <a class="nav-link" href="#portfolio">Tech Blog &amp; Works</a>
+        <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
-      <div class="social-links">
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/mugundhan-k-v-bb8882277" class="linkedin"><i class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/mugundhan-k-v" class="github"><i class="bi bi-github"></i></a>
-
+      <div class="nav-actions">
+        <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="nav-company-pill" title="Dataplatr">
+          <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
       </div>
-
     </div>
-  </header><!-- End Header -->
 
-  <!-- ======= About Section ======= -->
-  <section id="about" class="about">
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer glass-panel" id="mobileDrawer">
+      <a class="mobile-nav-link" href="#hero">Home</a>
+      <a class="mobile-nav-link" href="#about">About</a>
+      <a class="mobile-nav-link" href="#work">Work &amp; Tools</a>
+      <a class="mobile-nav-link" href="#portfolio">Tech Blog &amp; Works</a>
+      <a class="mobile-nav-link" href="#contact">Contact</a>
+    </div>
+  </header>
 
-    <!-- ======= About Me ======= -->
-    <div class="about-me container">
+  <main class="spatial-main">
 
-      <div class="section-title">
-        <h2>About</h2>
-        <p>Learn more about me</p>
-      </div>
+    <!-- ======= Chapter 1: 3D Hero ======= -->
+    <section id="hero" class="hero-section">
+      <div class="container-xl hero-grid">
+        <div class="hero-content">
+          <div class="hero-status glass-pill reveal-hero">
+            <span class="pulse-dot"></span>
+            <span>Associate Data Engineer at</span>
+            <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="inline-company">
+              <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+            </a>
+          </div>
 
-      <div class="row">
-        <div class="col-lg-4" data-aos="fade-right">
-          <img src="assets/img/me.jpg" class="img-fluid" alt="">
-        </div>
-        <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-          <h3>Web Developer</h3>
-          <p class="fst-italic">
-            Hello, I'm Mugundhan, a dedicated student at Bannari Amman Institute of Technology with a fervent passion for web development. I believe in the 
-            power of technology to shape the future, and I'm committed to honing my skills to contribute meaningfully to the digital landscape.
+          <h1 class="hero-title reveal-hero">
+            Mugundhan <span class="gradient-text">K V</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-hero">
+            Building scalable <strong>Cloud Data Platforms</strong>, automated <strong>ELT Pipelines</strong>, and modern analytics architectures on Google Cloud Platform. B.Tech in Information Technology graduate from Bannari Amman Institute of Technology.
           </p>
-          <div class="row">
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>23 March 2005</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+91 7418962094</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Namakkal,Tamil Nadu, India</span></li>
-              </ul>
-            </div>
-            <div class="col-lg-6">
-              <ul>
-                <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>18</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>B.Tech Information Technology</span></li>
-                <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>kvmugundhan@gmail.com</span></li>
-              </ul>
+
+          <div class="hero-cta-row reveal-hero">
+            <a href="#portfolio" class="btn-spatial-primary magnetic">
+              <span>Explore My Work</span>
+              <i class="bi bi-arrow-down-right"></i>
+            </a>
+            <a href="#work" class="btn-spatial-ghost magnetic">
+              <span>Current Stack</span>
+            </a>
+          </div>
+
+          <div class="hero-socials reveal-hero">
+            <a href="https://www.linkedin.com/in/mugundhan-k-v-bb8882277" target="_blank" rel="noopener noreferrer" class="social-chip magnetic" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/mugundhan-k-v" target="_blank" rel="noopener noreferrer" class="social-chip magnetic" aria-label="GitHub">
+              <i class="bi bi-github"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:kvmugundhan@gmail.com" class="social-chip magnetic" aria-label="Email">
+              <i class="bi bi-envelope"></i>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-3d-stage reveal-hero" id="hero3dStage">
+          <div class="orbit-chip chip-1 glass-pill">
+            <i class="bi bi-database"></i>
+            <span>BigQuery &bull; Dataform</span>
+          </div>
+          <div class="orbit-chip chip-2 glass-pill">
+            <i class="bi bi-wind"></i>
+            <span>Composer 3 &bull; Dataflow</span>
+          </div>
+          <div class="orbit-chip chip-3 glass-pill">
+            <i class="bi bi-boxes"></i>
+            <span>Terraform &bull; CI/CD</span>
+          </div>
+          <div class="orbit-chip chip-4 glass-pill">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Looker &bull; Oracle EBS</span>
+          </div>
+          <div class="stage-hint">
+            <i class="bi bi-arrows-move"></i>
+            <span>Drag or move cursor to orbit 3D core</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+        <span class="scroll-mouse"><span></span></span>
+        <span class="mono-tag">SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ======= Chapter 2: About ======= -->
+    <section id="about" class="chapter-section">
+      <div class="container-xl">
+        <div class="section-header reveal-up">
+          <span class="mono-tag">01 // PROFILE</span>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-spatial-grid">
+          <div class="about-portrait-wrap reveal-up">
+            <div class="portrait-card glass-panel tilt-3d">
+              <img src="assets/img/me.jpg" alt="Mugundhan K V">
+              <div class="portrait-caption">
+                <div>
+                  <strong>Mugundhan K V</strong>
+                  <span>Associate Data Engineer</span>
+                </div>
+                <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="portrait-company">
+                  <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+                </a>
+              </div>
             </div>
           </div>
-          <p>
-            Web development is where my heart lies. I thrive on the creative process of bringing ideas to life through code.
-            From crafting visually appealing interfaces to ensuring seamless functionality, I find joy in every aspect of building websites.
+
+          <div class="about-details glass-panel reveal-up">
+            <h3>Turning Complex Enterprise Data into Reliable Cloud Analytics</h3>
+            <p class="lead-copy">
+              I'm Mugundhan K V, an <strong>Associate Data Engineer</strong> at <strong>Dataplatr</strong>. After completing my <strong>Bachelor of Technology in Information Technology</strong> at <strong>Bannari Amman Institute of Technology</strong>, I transitioned from web &amp; UI engineering into building production-grade cloud data pipelines on Google Cloud Platform.
             </p>
-            <a href="Resume_mugundhan.pdf" class="btn btn-success" download="Mugundhan_Resume.pdf">Download Resume<i class="fas fa-download"></i></a>
+            <p class="body-copy">
+              My daily focus spans ingesting enterprise ERP workloads into BigQuery, crafting Staging-to-Gold ELT transformations in Dataform (SQLX), orchestrating resilient workflows with Cloud Composer 3 and Dataflow, modernizing legacy OBIEE reporting into Looker, and automating zero-trust GCP infrastructure with Terraform and GitHub Actions.
+            </p>
+
+            <div class="meta-grid">
+              <div class="meta-item">
+                <span class="meta-label">Current Role</span>
+                <span class="meta-value">Associate Data Engineer</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Organization</span>
+                <span class="meta-value">Dataplatr</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Degree</span>
+                <span class="meta-value">B.Tech Information Technology</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Institution</span>
+                <span class="meta-value">Bannari Amman Institute of Technology</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Location</span>
+                <span class="meta-value">Namakkal, Tamil Nadu, India</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Email</span>
+                <span class="meta-value">kvmugundhan@gmail.com</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div><!-- End About Me -->
-
-    <div class="skills container">
-
-      <div class="section-title">
-        <h2>Skills</h2>
-      </div>
-
-      <div class="row skills-content">
-
-        <div class="col-lg-6">
-
-          <div class="progress">
-            <span class="skill">HTML <i class="val">80%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">CSS <i class="val">70%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">JavaScript <i class="val">65%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-
+    <!-- ======= Chapter 3: Current Work & Tools ======= -->
+    <section id="work" class="chapter-section">
+      <div class="container-xl">
+        <div class="section-header reveal-up">
+          <span class="mono-tag">02 // CURRENT AREA OF WORK</span>
+          <h2>What I Engineer Today</h2>
         </div>
 
-        <div class="col-lg-6">
-
-          <div class="progress">
-            <span class="skill">React <i class="val">30%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="work-pillars-grid">
+          <article class="pillar-card glass-panel tilt-3d reveal-up">
+            <div class="pillar-top">
+              <span class="pillar-index">01</span>
+              <div class="pillar-icon"><i class="bi bi-diagram-3"></i></div>
             </div>
-          </div>
-
-          <div class="progress">
-            <span class="skill">Figma <i class="val">90%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+            <h3>Cloud ELT &amp; Data Pipelines</h3>
+            <p>
+              Designing automated extraction and ingestion pipelines from enterprise ERP systems (Oracle EBS) into BigQuery using Cloud Run Jobs, Python (<code>python-oracledb</code>), Parquet staging on GCS, and Apache Beam Dataflow Flex Templates.
+            </p>
+            <div class="pillar-tags">
+              <span>Oracle EBS</span>
+              <span>Cloud Run</span>
+              <span>Dataflow</span>
+              <span>GCS</span>
             </div>
-          </div>
+          </article>
 
-          <div class="progress">
-            <span class="skill">Python <i class="val">50%</i></span>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+          <article class="pillar-card glass-panel tilt-3d reveal-up">
+            <div class="pillar-top">
+              <span class="pillar-index">02</span>
+              <div class="pillar-icon"><i class="bi bi-database-gear"></i></div>
             </div>
-          </div>
+            <h3>Data Modeling &amp; BI Modernization</h3>
+            <p>
+              Architecting Staging, Bronze, Silver, and Gold medallion datasets in BigQuery with Dataform (SQLX), date/period partitioning, and incremental MERGE logic while migrating legacy OBIEE reports to Looker with end-to-end reconciliation.
+            </p>
+            <div class="pillar-tags">
+              <span>BigQuery</span>
+              <span>Dataform SQLX</span>
+              <span>Looker</span>
+              <span>OBIEE</span>
+            </div>
+          </article>
 
+          <article class="pillar-card glass-panel tilt-3d reveal-up">
+            <div class="pillar-top">
+              <span class="pillar-index">03</span>
+              <div class="pillar-icon"><i class="bi bi-infinity"></i></div>
+            </div>
+            <h3>Orchestration &amp; Cloud CI/CD</h3>
+            <p>
+              Orchestrating production data workflows on Cloud Composer 3 (Apache Airflow) and automating multi-environment Dev/QA/Prod deployments via modular Terraform, Workload Identity Federation, Artifact Registry, and GitHub Actions.
+            </p>
+            <div class="pillar-tags">
+              <span>Composer 3</span>
+              <span>Terraform</span>
+              <span>GitHub Actions</span>
+              <span>Ruff</span>
+            </div>
+          </article>
         </div>
 
-      </div>
+        <!-- Fluid Marquee Strip -->
+        <div class="tools-marquee-wrap reveal-up" aria-label="Core Technologies Ticker">
+          <div class="tools-marquee">
+            <div class="marquee-track">
+              <span>Google Cloud Platform</span>
+              <span>BigQuery</span>
+              <span>Dataform (SQLX)</span>
+              <span>Cloud Composer 3</span>
+              <span>Apache Airflow</span>
+              <span>Cloud Dataflow</span>
+              <span>Cloud Run Jobs</span>
+              <span>Terraform</span>
+              <span>GitHub Actions</span>
+              <span>Looker</span>
+              <span>Python</span>
+              <span>Oracle EBS</span>
+              <span>Docker</span>
+              <span>Google Cloud Platform</span>
+              <span>BigQuery</span>
+              <span>Dataform (SQLX)</span>
+              <span>Cloud Composer 3</span>
+              <span>Apache Airflow</span>
+              <span>Cloud Dataflow</span>
+              <span>Cloud Run Jobs</span>
+              <span>Terraform</span>
+              <span>GitHub Actions</span>
+              <span>Looker</span>
+              <span>Python</span>
+              <span>Oracle EBS</span>
+              <span>Docker</span>
+            </div>
+          </div>
+        </div>
 
+        <!-- Categorized Tools -->
+        <div class="section-header sub-header reveal-up">
+          <span class="mono-tag">03 // TECH STACK</span>
+          <h2>Tools I'm Currently Using</h2>
+        </div>
+
+        <div class="tools-bento-grid">
+          <div class="tool-bento-card glass-panel tilt-3d reveal-up">
+            <div class="tool-card-head">
+              <i class="bi bi-cloud-check"></i>
+              <h4>Cloud &amp; Data Platform</h4>
+            </div>
+            <div class="tool-chips">
+              <span>Google Cloud Platform</span>
+              <span>BigQuery</span>
+              <span>Cloud Storage (GCS)</span>
+              <span>Artifact Registry</span>
+              <span>Secret Manager</span>
+            </div>
+          </div>
+
+          <div class="tool-bento-card glass-panel tilt-3d reveal-up">
+            <div class="tool-card-head">
+              <i class="bi bi-cpu"></i>
+              <h4>Ingestion &amp; Transformation</h4>
+            </div>
+            <div class="tool-chips">
+              <span>Dataform (SQLX)</span>
+              <span>Cloud Composer 3</span>
+              <span>Apache Airflow</span>
+              <span>Cloud Dataflow (Beam)</span>
+              <span>Cloud Run Jobs</span>
+              <span>Python (oracledb)</span>
+              <span>SQL</span>
+            </div>
+          </div>
+
+          <div class="tool-bento-card glass-panel tilt-3d reveal-up">
+            <div class="tool-card-head">
+              <i class="bi bi-bar-chart-line"></i>
+              <h4>BI, Analytics &amp; ERP Sources</h4>
+            </div>
+            <div class="tool-chips">
+              <span>Looker</span>
+              <span>Oracle EBS</span>
+              <span>OBIEE / BI Apps</span>
+              <span>Data Reconciliation</span>
+              <span>Dimensional Modeling</span>
+            </div>
+          </div>
+
+          <div class="tool-bento-card glass-panel tilt-3d reveal-up">
+            <div class="tool-card-head">
+              <i class="bi bi-git"></i>
+              <h4>IaC, CI/CD &amp; Web Foundation</h4>
+            </div>
+            <div class="tool-chips">
+              <span>Terraform</span>
+              <span>GitHub Actions</span>
+              <span>Workload Identity Federation</span>
+              <span>Docker</span>
+              <span>Ruff</span>
+              <span>HTML / CSS / JS</span>
+              <span>React</span>
+              <span>Figma</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interests Strip -->
+        <div class="interests-strip glass-panel reveal-up">
+          <span class="mono-tag">INTERESTS</span>
+          <div class="interest-items">
+            <span><i class="ri-database-2-line"></i> Data Engineering</span>
+            <span><i class="ri-cloud-line"></i> Cloud Architecture</span>
+            <span><i class="ri-git-branch-line"></i> DevOps &amp; CI/CD</span>
+            <span><i class="ri-bar-chart-box-line"></i> Analytics &amp; BI</span>
+            <span><i class="ri-code-s-slash-line"></i> Web Development</span>
+            <span><i class="ri-paint-brush-line"></i> UI &amp; Graphic Design</span>
+            <span><i class="ri-camera-line"></i> Photography</span>
+            <span><i class="ri-compass-3-line"></i> Travel &amp; Tourism</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Chapter 4: Technical Blog & Portfolio ======= -->
+    <section id="portfolio" class="chapter-section">
+      <div class="container-xl">
+        <div class="portfolio-top-bar reveal-up">
+          <div class="section-header">
+            <span class="mono-tag">04 // TECHNICAL BLOG &amp; WORKS</span>
+            <h2>Technical Blog &amp; Portfolio</h2>
+          </div>
+
+          <div class="filter-bar glass-panel" role="tablist" aria-label="Portfolio Categories">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="data">Technical Blog</button>
+            <button type="button" class="filter-btn" data-filter="web">Web</button>
+            <button type="button" class="filter-btn" data-filter="figma">Figma</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+
+          <!-- Technical Blog Articles (Opens Dedicated Reader Page) -->
+          <a href="blog.html?post=blog-erp-elt" class="project-card blog-card glass-panel tilt-3d reveal-up" data-category="data">
+            <div class="project-visual arch-surface">
+              <span class="project-badge">Blog &bull; GCP ELT</span>
+              <span class="read-time-badge">8 min read</span>
+              <div class="arch-diagram">
+                <span>Oracle EBS</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>Cloud Run / Dataflow</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>BigQuery</span>
+              </div>
+              <p class="arch-sub">Staging &rarr; Bronze &rarr; Silver &rarr; Gold</p>
+            </div>
+            <div class="project-body">
+              <h3>Cloud Run vs. Dataflow for Oracle EBS ELT</h3>
+              <p>Interactive Figure 1 &amp; 2 architectures: serverless Cloud Run Jobs, autoscaled Dataflow, Cloud Composer 3 TaskGroups, cost benchmarks &amp; Dataform ELT.</p>
+              <div class="project-footer">
+                <span class="project-cat">Technical Blog</span>
+                <span class="project-link">
+                  <span>Open Article</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a href="blog.html?post=blog-gcp-cicd" class="project-card blog-card glass-panel tilt-3d reveal-up" data-category="data">
+            <div class="project-visual arch-surface">
+              <span class="project-badge">Blog &bull; IaC CI/CD</span>
+              <span class="read-time-badge">7 min read</span>
+              <div class="arch-diagram">
+                <span>GitHub Actions</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>WIF + Terraform</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>Dev / QA / Prod</span>
+              </div>
+              <p class="arch-sub">Zero-Credential Multi-Env Pipelines</p>
+            </div>
+            <div class="project-body">
+              <h3>Zero-Trust GCP Infrastructure CI/CD</h3>
+              <p>Interactive promotion diagram: modular Terraform, Workload Identity Federation, 26 automated guardrails, and clear IaC vs. pipeline boundaries.</p>
+              <div class="project-footer">
+                <span class="project-cat">Technical Blog</span>
+                <span class="project-link">
+                  <span>Open Article</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a href="blog.html?post=blog-bi-modernization" class="project-card blog-card glass-panel tilt-3d reveal-up" data-category="data">
+            <div class="project-visual arch-surface">
+              <span class="project-badge">Blog &bull; BI &amp; SQLX</span>
+              <span class="read-time-badge">5 min read</span>
+              <div class="arch-diagram">
+                <span>OBIEE / BI Apps</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>Dataform SQLX</span>
+                <i class="bi bi-arrow-right"></i>
+                <span>Looker</span>
+              </div>
+              <p class="arch-sub">Dimensional Modeling &amp; Reconciliation</p>
+            </div>
+            <div class="project-body">
+              <h3>BI &amp; Warehouse Modernization on BigQuery</h3>
+              <p>Interactive medallion flow: migrating legacy OBIEE fact &amp; dimension reporting to partitioned Dataform SQLX models, MERGE keys &amp; Looker parity.</p>
+              <div class="project-footer">
+                <span class="project-cat">Technical Blog</span>
+                <span class="project-link">
+                  <span>Open Article</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Figma & Web Projects -->
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="figma">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/dash.PNG" alt="Dashboard Design" loading="lazy">
+              <span class="project-badge">Figma</span>
+            </div>
+            <div class="project-body">
+              <h3>Dashboard Design</h3>
+              <p>Designed an ecommerce analytics dashboard interface and component system in Figma.</p>
+              <div class="project-footer">
+                <span class="project-cat">UI / Figma</span>
+                <a href="https://www.figma.com/file/nkT0bvsgpYLFY4OLzMyLwd/Dashboard-Design?type=design&node-id=0-1&mode=design" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View Design</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="web">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/edu.PNG" alt="Educational Webpage" loading="lazy">
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3>Educational Webpage</h3>
+              <p>Interactive learning portal featuring six structured courses and an OpenAI-integrated chatbot.</p>
+              <div class="project-footer">
+                <span class="project-cat">Web App</span>
+                <a href="https://mugundhan-k-v.github.io/educational_website/index.html" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Live Site</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="web">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/quiz.PNG" alt="Quiz App" loading="lazy">
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3>Quiz App</h3>
+              <p>Interactive quiz web application with live leaderboard and dynamic questions powered by OpenDB.</p>
+              <div class="project-footer">
+                <span class="project-cat">Web App</span>
+                <a href="https://mugundhan-k-v.github.io/quiz-application/" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Live Site</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="web">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/p5.PNG" alt="BIT Staff Quarters" loading="lazy">
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3>BIT Staff Quarters</h3>
+              <p>Staff quarters accommodation management portal featuring role-based authentication and request workflows.</p>
+              <div class="project-footer">
+                <span class="project-cat">Full-Stack Web</span>
+                <a href="https://github.com/mugundhan-k-v/bit_staff_quarters" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="web">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/spice1.png" alt="Spicehub" loading="lazy">
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3>Spicehub</h3>
+              <p>Responsive ecommerce storefront interface crafted with custom styling and Bootstrap components.</p>
+              <div class="project-footer">
+                <span class="project-cat">Frontend</span>
+                <a href="https://github.com/mugundhan-k-v/The-spice-House/tree/main/freshbites" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-panel tilt-3d reveal-up" data-category="web">
+            <div class="project-visual">
+              <img src="assets/img/portfolio/news.PNG" alt="News Explorer" loading="lazy">
+              <span class="project-badge">Web</span>
+            </div>
+            <div class="project-body">
+              <h3>News Explorer</h3>
+              <p>News aggregation web application fetching and displaying curated articles across multiple sources.</p>
+              <div class="project-footer">
+                <span class="project-cat">Web App</span>
+                <a href="https://github.com/mugundhan-k-v/News_explorer" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Chapter 5: Contact ======= -->
+    <section id="contact" class="chapter-section">
+      <div class="container-xl">
+        <div class="section-header reveal-up">
+          <span class="mono-tag">05 // CONNECT</span>
+          <h2>Get In Touch</h2>
+        </div>
+
+        <div class="contact-spatial-grid">
+          <div class="contact-cards reveal-up">
+            <div class="contact-info-card glass-panel tilt-3d">
+              <i class="bx bx-map"></i>
+              <div>
+                <h4>Location</h4>
+                <p>3/103c, Sengapalli, Kadhapalli(po), Namakkal-637019</p>
+              </div>
+            </div>
+
+            <div class="contact-info-card glass-panel tilt-3d">
+              <i class="bx bx-envelope"></i>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:kvmugundhan@gmail.com">kvmugundhan@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-card glass-panel tilt-3d">
+              <i class="bx bx-phone-call"></i>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+917418962094">+91 7418962094</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-card glass-panel tilt-3d">
+              <i class="bx bx-share-alt"></i>
+              <div>
+                <h4>Social Profiles</h4>
+                <div class="contact-socials">
+                  <a href="https://www.linkedin.com/in/mugundhan-k-v-bb8882277" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                  <a href="https://github.com/mugundhan-k-v" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap glass-panel reveal-up">
+            <form method="POST" class="php-email-form" id="contactForm">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="name">Your Name</label>
+                  <input type="text" name="Name" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="field-group">
+                  <label for="email">Your Email</label>
+                  <input type="email" name="Email address" id="email" placeholder="Enter your email" required>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="message">Message</label>
+                <textarea name="message" id="message" rows="5" placeholder="Tell me about your data engineering or web project..." required></textarea>
+              </div>
+              <div class="form-submit-row">
+                <button type="submit" class="btn-spatial-primary magnetic" id="contactBtn">
+                  <span>Send Message</span>
+                  <i class="bi bi-send"></i>
+                </button>
+                <span class="form-status" id="formStatus" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="spatial-footer">
+    <div class="container-xl footer-inner">
+      <span>&copy; 2026 Mugundhan K V &mdash; Associate Data Engineer</span>
+      <a href="https://dataplatr.com" target="_blank" rel="noopener noreferrer" class="footer-company">
+        <img src="assets/img/dataplatr-logo.png" alt="Dataplatr">
+      </a>
     </div>
+  </footer>
 
-    <!-- ======= Interests ======= -->
-    <div class="interests container">
-
-      <div class="section-title">
-        <h2>Interests</h2>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-3 col-md-4">
-          <div class="icon-box">
-            <i class="ri-paint-brush-line" style="color: #ffbb2c;"></i>
-            <h3>Graphic designing</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-bar-chart-box-line" style="color: #5578ff;"></i>
-            <h3>Web Development</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-          <div class="icon-box">
-            <i class="ri-calendar-todo-line" style="color: #e80368;"></i>
-            <h3>UI Designing</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4 mt-lg-0">
-          <div class="icon-box">
-            <i class="ri-paint-brush-line" style="color: #e361ff;"></i>
-            <h3>Drawing</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-database-2-line" style="color: #47aeff;"></i>
-            <h3>Illustration and Digital Art</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-gradienter-line" style="color: #ffa76e;"></i>
-            <h3>Photography</h3>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-4 mt-4">
-          <div class="icon-box">
-            <i class="ri-price-tag-2-line" style="color: #4233ff;"></i>
-            <h3>Travel and Tourism</h3>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </section><!-- End About Section -->
-
-  <!-- ======= Portfolio Section ======= -->
-  <section id="portfolio" class="portfolio">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Portfolio</h2>
-        <p>My Works</p>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-12 d-flex justify-content-center">
-          <ul id="portfolio-flters">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-web">Web</li>
-            <li data-filter=".filter-card">Figma</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="row portfolio-container">
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/dash.PNG" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Dashorard Design</h4>
-              <p>I have designed a Dashorard for an ecommerce wibsite.</p>
-              <div class="portfolio-links">
-                <a href="https://www.figma.com/file/nkT0bvsgpYLFY4OLzMyLwd/Dashboard-Design?type=design&node-id=0-1&mode=design" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/edu.PNG" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Eduactional Webpage</h4>
-              <p>This webpage consists of six courses and a chatbot which is integrated with openAI</p>
-              <div class="portfolio-links">
-                <a href="https://mugundhan-k-v.github.io/educational_website/index.html" target="_blank" ><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/quiz.PNG" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Quiz App</h4>
-              <p>Quiz Application contains leader board and asks random question from openDB</p>
-              <div class="portfolio-links">
-                <a href="https://mugundhan-k-v.github.io/quiz-application/" target="_blank" ><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/p5.PNG" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>BIT Staff Quarters</h4>
-              <p>This is staff Quarters acommadation management portal with role based login </p>
-              <div class="portfolio-links">
-                <a href="https://github.com/mugundhan-k-v/bit_staff_quarters" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/spice1.png" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Spicehub</h4>
-              <p>It is static ecommerce web page design using Bootstrap </p>
-              <div class="portfolio-links">
-                <a href="https://github.com/mugundhan-k-v/The-spice-House/tree/main/freshbites" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-          <div class="portfolio-wrap">
-            <img src="assets/img/portfolio/news.PNG" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>News Explorer</h4>
-              <p>This application displays articles from diffrent webpages</p>
-              <div class="portfolio-links">
-                <a href="https://github.com/mugundhan-k-v/News_explorer" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ======= Contact Section ======= -->
-  <section id="contact" class="contact">
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Contact</h2>
-        <p>Contact Me</p>
-      </div>
-
-      <div class="row mt-2">
-
-        <div class="col-md-6 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-map"></i>
-            <h3>My Address</h3>
-            <p>3/103c, Sengapalli, Kadhapalli(po), Namakkal-637019</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-share-alt"></i>
-            <h3>Social Profiles</h3>
-            <div class="social-links">
-              <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-              <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-              <a href="https://www.linkedin.com/in/mugundhan-k-v-bb8882277" class="linkedin"><i class="bi bi-linkedin"></i></a>
-              <a href="https://github.com/mugundhan-k-v" class="github"><i class="bi bi-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 mt-4 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-envelope"></i>
-            <h3>Email Me</h3>
-            <p>kvmugundhan@gmail.com</p>
-          </div>
-        </div>
-        <div class="col-md-6 mt-4 d-flex align-items-stretch">
-          <div class="info-box">
-            <i class="bx bx-phone-call"></i>
-            <h3>Call Me</h3>
-            <p>+91 7418962094</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="email-form"></div>
-
-      <form method="POST" class="php-email-form">
-        <div class="row">
-          <div class="col-md-6 form-group">
-            <input type="text" name="Name" class="form-control" id="name" placeholder="Your Name" required>
-          </div>
-          <div class="col-md-6 form-group mt-3 mt-md-0">
-            <input type="email" class="form-control" name="Email address" id="email" placeholder="Your Email" required>
-          </div>
-        </div>
-        <div class="form-group mt-3">
-          <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
-        </div>
-        <div class="text-center"><button type="submit" class="btn btn-success mt-3" id="contactBtn">Send Message</button></div>
-      </form>
-
-      </div>
-
-    </div>
-  </section><!-- End Contact Section -->
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <!-- Libraries: Three.js (WebGL 3D), GSAP + ScrollTrigger (Fluid Motion), Lenis (Momentum Scroll), EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
-  <script type="text/javascript">
-     (function(){
-        emailjs.init("FmhAHjdHqo9nWP6gh");
-     })();
-  </script>
 
+  <!-- Main 3D & Fluid Motion Script -->
+  <script src="assets/js/main.js"></script>
 </body>
 
 </html>
